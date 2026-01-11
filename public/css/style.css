@@ -50,3 +50,12 @@
     text-decoration: underline;
     color: #fff;
 }
+
+.kuce-card {
+    transition: all 0.25s ease;
+}
+
+.kuce-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}

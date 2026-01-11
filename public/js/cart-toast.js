@@ -1,6 +1,7 @@
+console.log('cart-toast loaded');
+
 document.addEventListener('DOMContentLoaded', () => {
 
-    // delegiramo na document da pokrije sva buduća dugmad
     document.addEventListener('click', function(e) {
         const btn = e.target.closest('.add-to-cart');
         if (!btn) return;
@@ -9,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn.disabled) return;
 
         btn.disabled = true;
-        btn.classList.add('disabled');
 
         const url = btn.dataset.url;
 
@@ -28,34 +28,51 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(console.error)
         .finally(() => {
             btn.disabled = false;
-            btn.classList.remove('disabled');
         });
     });
 
-    function showToast(dog) {
-        let container = document.getElementById('cartToastContainer');
-        if (!container) {
-            container = document.createElement('div');
-            container.id = 'cartToastContainer';
-            container.className = 'position-fixed bottom-0 end-0 p-3';
-            container.style.zIndex = '1080';
-            document.body.appendChild(container);
-        }
+   function showToast(dog) {
+    let container = document.getElementById('cartToastContainer');
 
-        const toastEl = document.createElement('div');
-        toastEl.className = 'toast align-items-center text-white bg-success border-0 mb-2';
-        toastEl.innerHTML = `
-            <div class="d-flex">
-                <img src="/images/${dog.image}" class="rounded me-2" width="50">
-                <div class="toast-body">
-                    ${dog.name} added to cart!
-                    <br>
-                    <a href="/cart" class="text-white fw-bold">View cart</a>
-                </div>
-                <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-            </div>
-        `;
-        container.appendChild(toastEl);
-        new bootstrap.Toast(toastEl, { delay: 7000 }).show();
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'cartToastContainer';
+        container.style.position = 'fixed';
+        container.style.bottom = '20px';
+        container.style.right = '20px';
+        container.style.zIndex = '99999';
+        container.style.display = 'flex';
+        container.style.flexDirection = 'column';
+        container.style.gap = '10px';
+        document.body.appendChild(container);
     }
+
+    const toast = document.createElement('div');
+    toast.style.background = '#16a34a'; // green
+    toast.style.color = '#fff';
+    toast.style.padding = '12px 16px';
+    toast.style.borderRadius = '10px';
+    toast.style.display = 'flex';
+    toast.style.alignItems = 'center';
+    toast.style.gap = '10px';
+    toast.style.boxShadow = '0 10px 25px rgba(0,0,0,0.3)';
+    toast.style.minWidth = '260px';
+
+    toast.innerHTML = `
+        <img src="/images/${dog.image}" style="width:48px;height:48px;border-radius:6px;object-fit:cover;">
+        <div style="font-size:14px">
+            <strong>${dog.name}</strong> added to cart<br>
+            <a href="/cart" style="color:#d1fae5;text-decoration:underline;font-size:12px">
+                View cart
+            </a>
+        </div>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 4000);
+}
+
 });

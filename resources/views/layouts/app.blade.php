@@ -1,29 +1,34 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>@yield('title', 'Dog Marketplace')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-</head>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<body class="bg-light">
+        <title>@yield('title', 'Dog Marketplace')</title>
 
-    @include('partials.navbar')
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-    <div class="container mt-5">
-        @yield('content')
-    </div>
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+            <!-- Navigation -->
+            @include('partials.navbar-tailwind')
 
-    @include('partials.footer')
+            <!-- Page Content -->
+            <main class="py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    @yield('content')
+                </div>
+            </main>
 
-    <!-- Toast Container -->
-    <div id="cartToastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;"></div>
-    {{-- Global scripts (needed for add-to-cart on listing/show pages) --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-
-    {{-- Page-specific scripts --}}
-    @yield('scripts')
-</body>
+            <!-- Footer -->
+            @include('partials.footer')
+        </div>
+        @yield('scripts')
+    </body>
 </html>
